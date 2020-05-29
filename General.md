@@ -3,6 +3,13 @@
 Download the repository inside a non WSL folder (if you are using Windows). Run the RootReader with:
 `./RootReader`
 
+The selection is done with pressing the corresponding number and hitting "Enter".
+"Start" starts the actualy process with the run Number you have chosen by selecting "2-> RunNumber".
+If your data folder is named: `24_pos7_angle0_e14_ch32`
+You need to select the runNumber: 24.
+
+Generally, in order to work, you need to include a number in front of every folders name. This is called RunNumber. Files and Runs are selected by this number, so it should be unique.
+
 
 
 ***
