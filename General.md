@@ -53,3 +53,6 @@ Data is transferred and read in from text files. The script is designed to depen
 
 Its always possible to use dummy values, however, it must be checked if the values are correct. This can be done by seeing the legend in the waves.pdf file or the output in the terminal. The read.C script usually searches for values with the same runName.
 
+## Config
+
+Its possible to save and load a small config, which is just a text file. This helps if you are working with different settings and want to save some time :)
