@@ -54,7 +54,7 @@ RootReader allows the following options to be made:
 Baseline is the contant voltage offset at each waveform. It increases the integral/amplitude and should be corrected.
 There are 2 methods of determining and correcting this baseline.
 * Dynamic: 2 constant fits at the beginning and end of a measurement frame. 
-
+[[images/baseline.png]]
 
 
 
