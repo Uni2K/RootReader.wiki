@@ -30,6 +30,7 @@ Using this feature, its also possible to read in different binary files from dif
 Default: a
 
 ## Calibration/Baseline
+### Calibration
 Calibration refers to the process of expressing integration units (mVxns) in terms of photo electrons (N_pe). This is simply done by dividing the value of the integration by a calibration value.
 These calibration values are getting determined using a dedicated set of scripts and experimental data. In general it is calculated by fitting a GPxGaus convolution onto a low-instensity integration spectrum, which is obtained by illuminating the SiPMs with a highly dimmed laser. The distance between the peaks of this spectrum can be used as "Gain" (the physical quantity that only holds for perfect signals and is therefore not used) and more likely, the calibration value "K".
 Determining the uncertainty and value is most likely not an easy task. It requires a lot of optimizing and analysing complex fit results. Additionally, the calculation of the uncertainty is not yet fully automized and was done by hand for the current values (its not difficult but not included in the script).
@@ -48,6 +49,12 @@ The content of the CalibrationValues.txt is given as follows (also included in m
 
 RootReader allows the following options to be made:
 * Calibrate Measurement -> Actually uses the values inside the text file, if its set to false, it will use dummies (value=1)
+
+### Baseline
+Baseline is the contant voltage offset at each waveform. It increases the integral/amplitude and should be corrected.
+There are 2 methods of determining and correcting this baseline.
+* Dynamic: 2 constant fits at the beginning and end of a measurement frame. 
+
 
 
 
