@@ -53,12 +53,43 @@ RootReader allows the following options to be made:
 ### Baseline
 Baseline is the contant voltage offset at each waveform. It increases the integral/amplitude and should be corrected.
 There are 2 methods of determining and correcting this baseline.
-* Dynamic: 2 constant fits at the beginning and end of a measurement frame. 
+* Dynamic: 2 constant fits at the beginning and end of a measurement frame. -> Use better one as baseline.
+* Constant: (Preferred cause better), use the distribution of dynamic baselines and select from this distribution only the fits with a chi² below a certain threshold. This is done by a separate script called "BaselineAverage.sh" inside the RootAnalysis repository. Again, this values are coming from a text file called: Baselines.txt
+Each entry looks like:
+> BL_2_calib_vb58_tune8650_pcbd={-0.312896,-0.031178,-0.263236,-0.153505,-0.604511,-0.188905,0.157628,-0.231857}
+
+Option: Dynamic Baseline -> 1=true, 0=false (=constant baseline); 
+Can be automated, see Tools section.
+Default: true
+
+
+### Dark Count Measurements
+Measuring the light spectra without an illumination results in a DC spectrum. There used to be multiple differences in the integration windows etc. During the analysis process, this differences could be erased. The setting: "Is DC Measurement" is therefore not really changing anything. Just under special conditions something is changed.
+If the runName contains an "dc" this will be automatically set to true.
+Default: false
+
+## Use Existing Runlist
+On every run, a new runlist with the name "RootRunlist.txt" is created. If you prefer to just use a hardcoded one, just replace it and set this option to true.
+Default: false
+
+## Runlist Naming Schema
+Runnames got different naming schemes. In 2019, the schema was the following:
+`RUNNUMNER_posPOSITION_angleANGLE_eENERGY_chCHANNELWC`
+Example:89_pos19_angle30_e14_ch32
+However, in 2017,2018 this was different, resulting in a different naming schema. Setting this to "false" will use the old version (Caution: Less tested, could be buggy).
+RootReader is anyway fine in using custom schemes, the only drawback is that the specific informations from the runname cannot be read in the tree if they aren't understand.
+Default:true
+
+## Folder Settings
+At the beginning I included the choose the folder options but I never used them. This requires some libraries.
+By default the files are read in using a folder /data/RUNNAME/ and the results are placed inside /runs/RUNNAME/
+
+
+
+
+
+
 [[images/baseline.png]]
-
-
-
-
 
 
 
