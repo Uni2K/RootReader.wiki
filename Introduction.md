@@ -95,7 +95,8 @@ Inside the /src/ folder:
 
   
 
-## Additional text files
+## Additional text files (see /Examples/)
+
 Data is transferred and read in from text files. The script is designed to depend on some specific files:
 
  
@@ -115,8 +116,3 @@ Its always possible to use dummy values, however, it must be checked if the valu
 
   
 
-## Config
-
-  
-
-Its possible to save and load a small config, which is just a text file. This helps if you are working with different settings and want to save some time :)
